@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATS Job Hunter</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🎯 ATS Job Hunter</h1>
+        
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="0">L7-ATS</button>
+            <button class="tab-btn" data-tab="1">L7-Non ATS</button>
+            <button class="tab-btn" data-tab="2">VP/Director</button>
+            <button class="tab-btn" data-tab="3" style="background: #28a745; color: white; font-weight: 600;">🎯 Today's Match</button>
+            <button class="tab-btn" data-tab="4">Resume Match</button>
+            <button class="tab-btn magic-tab" data-tab="5">✨ Magic Jobs</button>
+            <button class="settings-btn" onclick="openSettings()">⚙️</button>
+        </div>
+
+        <div class="tab-content">
+            <div class="jobs-container loaded"></div>
+        </div>
+    </div>
+
+    <div id="settingsModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeSettings()">&times;</span>
+            <h2>Configure Search Queries & Resume</h2>
+            
+            <div style="margin-bottom: 30px; padding: 20px; background: #f8f9fa; border-radius: 8px;">
+                <label style="display: block; margin-bottom: 10px; font-weight: 600; font-size: 16px;">📄 Your Resume</label>
+                <textarea id="userResume" style="width: 100%; min-height: 200px; padding: 12px; border: 1px solid #ddd; border-radius: 6px; font-family: monospace; font-size: 13px;" placeholder="Paste your resume here for AI-powered job matching..."></textarea>
+            </div>
+            
+            <div id="queryConfigs"></div>
+            <div style="display: flex; gap: 10px;">
+                <button onclick="saveSettings()">Save</button>
+                <button onclick="resetToDefaults()" style="background: #dc3545;">Reset to Defaults</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
